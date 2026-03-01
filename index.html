@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track your RHEL Linux mastery progress across 229 topics — from Foundation to Enterprise DevOps.">
+  <meta property="og:title" content="RHEL Mastery Tracker">
+  <meta property="og:description" content="A beautiful progress tracker for mastering Red Hat Enterprise Linux — 229 topics across 4 phases.">
+  <meta property="og:type" content="website">
+  <title>RHEL Mastery Tracker</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light">
+
+  <!-- ===================== HEADER ===================== -->
+  <header id="header">
+    <button class="btn-icon" id="hamburger-btn" aria-label="Toggle sidebar">&#9776;</button>
+
+    <a class="header-logo" href="#">
+      <img src="favicon.svg" alt="RHEL Mastery Tracker logo" width="26" height="26">
+      <span>RHEL Mastery Tracker</span>
+    </a>
+
+    <div class="header-spacer"></div>
+
+    <div class="search-container">
+      <span class="search-icon" aria-hidden="true">&#128269;</span>
+      <input
+        type="search"
+        class="search-input"
+        id="search-input"
+        placeholder="Search topics…"
+        aria-label="Search topics"
+        autocomplete="off"
+        spellcheck="false"
+      >
+    </div>
+
+    <button class="btn-icon" id="dark-mode-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+      &#127769;
+    </button>
+  </header>
+
+  <!-- ================ SIDEBAR OVERLAY (mobile) ================ -->
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside id="sidebar" aria-label="Topic navigation">
+    <nav id="sidebar-nav" aria-label="Sections">
+      <!-- Populated by app.js -->
+    </nav>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <main id="main-content">
+
+    <!-- Overall Progress -->
+    <div id="overall-progress" role="region" aria-label="Overall progress">
+      <p class="op-title">&#127891; RHEL Mastery Tracker</p>
+      <p class="op-subtitle">Track your Linux mastery journey across all 229 topics in 4 phases.</p>
+      <div class="op-bar-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="229" aria-valuenow="0" id="overall-progressbar">
+        <div class="op-bar-fill" id="overall-progress-fill"></div>
+      </div>
+      <div class="op-stats">
+        <div class="op-stat">
+          <span class="op-stat-value" id="stat-completed">0</span>
+          <span class="op-stat-label">Completed</span>
+        </div>
+        <div class="op-stat">
+          <span class="op-stat-value" id="stat-remaining">229</span>
+          <span class="op-stat-label">Remaining</span>
+        </div>
+        <div class="op-stat">
+          <span class="op-stat-value" id="stat-percent">0%</span>
+          <span class="op-stat-label">Progress</span>
+        </div>
+        <div class="op-stat">
+          <span class="op-stat-value">229</span>
+          <span class="op-stat-label">Total Topics</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phases are rendered here by app.js -->
+    <div id="phases-container"></div>
+
+    <!-- Footer Actions -->
+    <div id="footer-actions">
+      <button class="btn btn-danger" id="reset-btn" type="button">
+        &#128465;&#65039; Reset Progress
+      </button>
+      <button class="btn btn-primary" id="export-btn" type="button">
+        &#128228; Export Progress
+      </button>
+    </div>
+
+  </main>
+
+  <!-- ================ SCROLL TO TOP ================ -->
+  <button id="scroll-top" aria-label="Scroll to top" title="Back to top">&#8593;</button>
+
+  <!-- ================ TOAST CONTAINER ================ -->
+  <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- ================ CONFIRM MODAL ================ -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <h3 id="modal-title">Reset Progress?</h3>
+      <p id="modal-message">This will clear all your progress. This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn" id="modal-cancel" type="button">Cancel</button>
+        <button class="btn btn-danger" id="modal-confirm" type="button">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
