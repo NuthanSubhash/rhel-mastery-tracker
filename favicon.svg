@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="6" fill="#cc0000"/>
+  <!-- Terminal window body -->
+  <rect x="4" y="8" width="24" height="17" rx="2" fill="#1e1e2e"/>
+  <!-- Title bar -->
+  <rect x="4" y="8" width="24" height="6" rx="2" fill="#313244"/>
+  <!-- Traffic light dots -->
+  <circle cx="8.5" cy="11" r="1.5" fill="#f38ba8"/>
+  <circle cx="13" cy="11" r="1.5" fill="#f9e2af"/>
+  <circle cx="17.5" cy="11" r="1.5" fill="#a6e3a1"/>
+  <!-- Prompt symbol -->
+  <polygon points="7,17.5 10.5,19.5 7,21.5" fill="#89b4fa"/>
+  <!-- Cursor line -->
+  <rect x="12" y="18.5" width="10" height="2" rx="1" fill="#cdd6f4"/>
+  <!-- Second line -->
+  <rect x="7" y="23" width="14" height="1.5" rx="0.75" fill="#6c7086"/>
+</svg>
