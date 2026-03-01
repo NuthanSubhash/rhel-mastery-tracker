@@ -861,7 +861,7 @@ function exportProgress() {
   const url     = URL.createObjectURL(blob);
   const a       = document.createElement('a');
   a.href        = url;
-  a.download    = `rhel-progress-${new Date().toISOString().slice(0,10)}.txt`;
+  a.download    = `rhel-progress-${new Date().toISOString().split('T')[0]}.txt`;
   a.click();
   URL.revokeObjectURL(url);
   showToast('Progress exported!', 'success');
